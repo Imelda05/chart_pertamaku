@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Penjualan Toko Buku Pintar</title>
+  <style>
+    body { font-family: sans-serif; background: #F0F9FF; padding: 20px; }
+    h1 { color: #1E3A5F; text-align: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- Chart.js dari CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h1>Dashboard Penjualan Toko Buku Pintar</h1>
+<div class="grid">
+  <div class="card">
+    <h3>Penjualan Bulanan (Bar)</h3>
+    <canvas id="barChart"></canvas>
+  </div>
+  <div class="card">
+    <h3>Tren Pengunjung (Line)</h3>
+    <canvas id="lineChart"></canvas>
+  </div>
+  <div class="card">
+    <h3>Kategori Buku (Pie)</h3>
+    <canvas id="pieChart"></canvas>
+  </div>
+</div>
+
+<script>
+  // DATA SENDIRI (bukan data modul)
+  const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun'];
+  const penjualan = [85, 140, 175, 130, 220, 260];      // data baru
+  const pengunjung = [600, 950, 1100, 1250, 1500, 1800]; // data baru
+
+  // 1. BAR CHART — warna diganti jadi #EF4444
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+      labels: bulan,
+      datasets: [{
+        label: 'Penjualan (juta)',
+        data: penjualan,
+        backgroundColor: '#EF4444'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: 'Penjualan Bulanan Toko Buku Pintar'
+        }
+      }
+    }
+  });
+
+  // 2. LINE CHART — dengan title
+  new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+      labels: bulan,
+      datasets: [{
+        label: 'Pengunjung',
+        data: pengunjung,
+        borderColor: '#22C55E',
+        tension: 0.4,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: 'Tren Pengunjung Toko Buku Pintar'
+        }
+      }
+    }
+  });
+
+  // 3. PIE CHART — dengan title
+  new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+      labels: ['Fiksi', 'Pendidikan', 'Komik', 'Lainnya'],
+      datasets: [{
+        data: [40, 30, 20, 10],
+        backgroundColor: ['#EF4444', '#F59E0B', '#22C55E', '#8B5CF6']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: 'Kategori Buku Terjual'
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>
